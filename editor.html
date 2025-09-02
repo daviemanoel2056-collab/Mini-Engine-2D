@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Engine 2D - Editor</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: grid;
+      grid-template-columns: 250px 1fr 250px;
+      grid-template-rows: 60px 1fr 40px;
+      height: 100vh;
+      background-color: #1e1e1e;
+      color: #eee;
+    }
+
+    header {
+      grid-column: 1 / 4;
+      background: #2c2c2c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 20px;
+      font-weight: bold;
+      border-bottom: 2px solid #444;
+    }
+
+    footer {
+      grid-column: 1 / 4;
+      background: #2c2c2c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border-top: 2px solid #444;
+    }
+
+    .sidebar {
+      background: #2a2a2a;
+      padding: 10px;
+      overflow-y: auto;
+      border-right: 2px solid #444;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      margin: 10px 0 5px 0;
+    }
+
+    .sidebar button {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: none;
+      background: #3c3c3c;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar button:hover {
+      background: #575757;
+    }
+
+    .properties {
+      background: #2a2a2a;
+      padding: 10px;
+      border-left: 2px solid #444;
+    }
+
+    .properties h2 {
+      font-size: 16px;
+      margin: 10px 0 5px 0;
+    }
+
+    .properties input, .properties select {
+      width: 100%;
+      padding: 6px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 4px;
+      background: #3c3c3c;
+      color: #fff;
+    }
+
+    .workspace {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    canvas {
+      background: #222;
+      border: 2px solid #555;
+    }
+
+    .back-btn {
+      background: #444;
+      border: none;
+      padding: 6px 12px;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="project-title">🎮 Editor</span>
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ Voltar</button>
+  </header>
+
+  <div class="sidebar">
+    <h2>Objetos</h2>
+    <button onclick="addObject('Player')">Adicionar Player</button>
+    <button onclick="addObject('Inimigo')">Adicionar Inimigo</button>
+    <button onclick="addObject('Plataforma')">Adicionar Plataforma</button>
+    <button onclick="addObject('Moeda')">Adicionar Moeda</button>
+  </div>
+
+  <div class="workspace">
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+  </div>
+
+  <div class="properties">
+    <h2>Propriedades</h2>
+    <label>Posição X:</label>
+    <input type="number" id="posX" value="0">
+    <label>Posição Y:</label>
+    <input type="number" id="posY" value="0">
+    <label>Escala:</label>
+    <input type="number" id="scale" value="1">
+    <label>Cor:</label>
+    <input type="color" id="color" value="#ff0000">
+  </div>
+
+  <footer>Mini Engine 2D © 2025</footer>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const projectTitle = document.getElementById("project-title");
+
+let currentProjectIndex = localStorage.getItem("currentProject");
+let projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+if (projects[currentProjectIndex]) {
+  projectTitle.textContent = "🎮 Editor - " + projects[currentProjectIndex].name;
+}
+
+let objects = [];
+
+function addObject(type) {
+  const obj = {
+    type,
+    x: Math.random() * (canvas.width - 50),
+    y: Math.random() * (canvas.height - 50),
+    size: 40,
+    color: "#ff0000"
+  };
+  objects.push(obj);
+  drawObjects();
+}
+
+function drawObjects() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  objects.forEach(obj => {
+    ctx.fillStyle = obj.color;
+    ctx.fillRect(obj.x, obj.y, obj.size, obj.size);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Engine 2D - Meus Projetos</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #1e1e1e;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #2c2c2c;
+      padding: 20px 40px;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid #444;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid #444;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .project-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+    }
+
+    .project-card button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #3c3c3c;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .project-card button:hover {
+      background: #575757;
+    }
+
+    .new-project {
+      background: #0f4c75;
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .new-project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      background: #2c2c2c;
+      text-align: center;
+      padding: 10px 0;
+      border-top: 2px solid #444;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 18px;
+      color: #aaa;
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+<header>🎮 Mini Engine 2D - Meus Projetos</header>
+
+<main id="project-list">
+  <div class="new-project" onclick="createProject()">➕ Criar Novo Projeto</div>
+  <div class="empty" id="empty-msg">Nenhum projeto criado ainda...</div>
+</main>
+
+<footer>
+  &copy; 2025 Mini Engine 2D. Todos os direitos reservados.
+</footer>
+
+<script>
+const projectList = document.getElementById("project-list");
+const emptyMsg = document.getElementById("empty-msg");
+
+// Carregar projetos do localStorage
+let projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+// Mostrar projetos
+function renderProjects() {
+  [...projectList.querySelectorAll(".project-card")].forEach(el => el.remove());
+
+  if (projects.length === 0) {
+    emptyMsg.style.display = "block";
+  } else {
+    emptyMsg.style.display = "none";
+    projects.forEach((project, index) => {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      card.innerHTML = `
+        <h3>${project.name}</h3>
+        <p>${project.description || "Projeto sem descrição."}</p>
+        <button onclick="openProject(${index})">Abrir Projeto</button>
+      `;
+      projectList.appendChild(card);
+    });
+  }
+}
+
+function createProject() {
+  const name = prompt("Digite o nome do novo projeto:");
+  if (name) {
+    const description = prompt("Descrição do projeto (opcional):");
+    projects.push({ name, description });
+    localStorage.setItem("projects", JSON.stringify(projects));
+    renderProjects();
+  }
+}
+
+function openProject(index) {
+  localStorage.setItem("currentProject", index);
+  window.location.href = "editor.html";
+}
+
+renderProjects();
+</script>
+</body>
+</html>
